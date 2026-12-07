@@ -1,0 +1,49 @@
+{
+  "domain": "airline",
+  "upstream_split": "test",
+  "upstream_commit": "e44ef653b577ed2c4884a3c9a44d13e8b2b52b4a",
+  "task_source": "vendor/agentic-grpo-longhorizon/tau-bench/tau_bench/envs/airline/tasks_test.py",
+  "task_source_sha256": "14cdb6b4fe810faac9a0cc8395d3c7b32c883a979d1cde8c8003ae25a93d2ff3",
+  "plan_sha256": "37913600d4f07d57a8dc02fe95973a7070badb026176ba2d2d987476dfaaa067",
+  "plan_sections": [
+    "2.1",
+    "7 (P1)"
+  ],
+  "expected_counts": {
+    "train": 32,
+    "dev": 8,
+    "test": 10
+  },
+  "dev_ids": [
+    2,
+    8,
+    14,
+    21,
+    27,
+    33,
+    39,
+    46
+  ],
+  "test_ids": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45
+  ],
+  "write_action_families": {
+    "book_reservation": "book",
+    "cancel_reservation": "cancel",
+    "update_reservation_baggages": "change",
+    "update_reservation_flights": "change",
+    "update_reservation_passengers": "change",
+    "send_certificate": "other"
+  },
+  "near_duplicate_bigram_jaccard_threshold": 0.6,
+  "seed": null
+}

@@ -1,0 +1,99 @@
+{
+  "plan_sections": [
+    "2.1",
+    "2.2 行为 SFT",
+    "4",
+    "7 P1"
+  ],
+  "plan_sha256": "37913600d4f07d57a8dc02fe95973a7070badb026176ba2d2d987476dfaaa067",
+  "task_sha256": "14cdb6b4fe810faac9a0cc8395d3c7b32c883a979d1cde8c8003ae25a93d2ff3",
+  "train_sha256": "6b3a8cdab798bf3e4cdd8bba4c64101a0fd1512a7f91b3b1493a75288294f443",
+  "split_run": "data-split",
+  "domain": "airline",
+  "upstream_split": "test",
+  "model": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+  "revision": "698703eae6604af048a3d2f509995dc302088217",
+  "temperatures": [
+    0,
+    0.5,
+    0.8,
+    1
+  ],
+  "repeats": 4,
+  "task_count": 32,
+  "seed": 42,
+  "top_p": 0.9,
+  "max_tokens": 768,
+  "max_turns": 30,
+  "parallel": 4,
+  "request_timeout": 120,
+  "server_start_timeout": 480,
+  "attention_backend": "FLASH_ATTN",
+  "max_model_len": 16384,
+  "max_num_seqs": 8,
+  "gpu_memory_utilization": 0.9,
+  "teacher": {
+    "gpu": 0,
+    "port": 8010
+  },
+  "simulator": {
+    "gpu": 1,
+    "port": 8011
+  },
+  "hourly_cny": 16.72,
+  "max_retained_per_task": 4,
+  "validation_cases": [
+    [
+      6,
+      3,
+      0
+    ],
+    [
+      7,
+      1,
+      0
+    ],
+    [
+      43,
+      0,
+      0
+    ],
+    [
+      44,
+      2,
+      0
+    ]
+  ],
+  "validation_kind": "outside_plan",
+  "training_eligible": false,
+  "prior_run": "behavior-rollouts-768",
+  "policy_sha256": "56c335801c16e26b54f600f9db99eb04d31db477e86eb160341d5c66b796c5c8",
+  "prior_matched": {
+    "6": {
+      "seed": 150,
+      "official_reward": 1.0,
+      "mixed_turns": 3,
+      "multi_turns": 0
+    },
+    "7": {
+      "seed": 158,
+      "official_reward": 1.0,
+      "mixed_turns": 3,
+      "multi_turns": 1
+    },
+    "43": {
+      "seed": 730,
+      "official_reward": 1.0,
+      "mixed_turns": 1,
+      "multi_turns": 0
+    },
+    "44": {
+      "seed": 754,
+      "official_reward": 1.0,
+      "mixed_turns": 0,
+      "multi_turns": 0
+    }
+  },
+  "max_runtime_seconds": 700,
+  "added_policy_instruction": "On each turn either emit exactly one tool call with no user-facing text, or reply without calling a tool. Before a booking database write, describe its details and wait for explicit user confirmation. Use only facts supported by tools, user messages, or the policy."
+}

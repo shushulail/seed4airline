@@ -1,0 +1,24 @@
+{
+  "plan_path": "docs/tau-bench-seed-experiment-plan.md",
+  "plan_sha256": "bfcf31e4b3a34ac902a79403c516c567319682c347655f1f07d26b129c11bedc",
+  "plan_sections": [
+    "2.1",
+    "2.2 行为 SFT",
+    "7 P1.2"
+  ],
+  "train_ids_path": "runs/p1/data-split/train_ids.json",
+  "train_sha256": "6b3a8cdab798bf3e4cdd8bba4c64101a0fd1512a7f91b3b1493a75288294f443",
+  "source_type": "behavior_raw",
+  "source_run": "runs/p1/behavior-rollouts-768",
+  "eligibility": {
+    "task_in_train": true,
+    "success": true,
+    "official_reward": 1,
+    "was_contaminated_from_turn": null
+  },
+  "user_confirmed_rule": "从 behavior-rollouts-768 的 768-token 行为采集轨迹中，按本项目冻结的 32 个 train 题筛选；W 资格为官方奖励 1 且未标记污染。",
+  "dedupe": "normalized_messages_sha256",
+  "max_retained_per_task": 4,
+  "selection": "temperature_round_robin_sample_ascending",
+  "output": "runs/p1/w-sft-input-screening"
+}

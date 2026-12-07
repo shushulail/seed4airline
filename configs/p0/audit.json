@@ -1,0 +1,45 @@
+{
+  "sources": {
+    "tau-bench": {
+      "repo": "sierra-research/tau-bench",
+      "commit": "e44ef653b577ed2c4884a3c9a44d13e8b2b52b4a",
+      "archive_sha256": "914284cc73ea3eaa4d3d06e4bc95fa0decef699f8f9a43fb08269ec2acbef7d7"
+    },
+    "agentic-grpo-longhorizon": {
+      "repo": "qiqihezh/agentic-grpo-longhorizon",
+      "commit": "2004fcbc747b9b282bc0a8ce0c006683c7c42751",
+      "archive_sha256": "e00e07991d0402c6ed34b48a6e39af8057c2516ca22a84239e8eef7a791fe819"
+    },
+    "seed": {
+      "repo": "jinyangwu/SEED",
+      "commit": "2cf2fadca3c5aba28da68e8e1405182ba8d90e6c",
+      "archive_sha256": "ceecacb0442627e5f3e1acef646ff69d12c083380538c85a475bafbc24df30bd"
+    }
+  },
+  "historical_training_configs": [
+    "vanilla_grpo",
+    "prm_lite_lata"
+  ],
+  "replay": {
+    "task_id": 1,
+    "certificate_amount": 25
+  },
+  "models": {
+    "policy": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "public_candidate_revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "simulator": {
+      "repo": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+      "public_candidate_revision": "698703eae6604af048a3d2f509995dc302088217",
+      "source_launcher_defaults": {
+        "port": 8001,
+        "tensor_parallel_size": 1,
+        "gpu_memory_utilization": 0.9,
+        "max_model_len": 16384,
+        "max_num_seqs": 8,
+        "tool_call_parser": "hermes"
+      }
+    }
+  }
+}

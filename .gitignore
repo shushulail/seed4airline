@@ -1,0 +1,26 @@
+# 运行产物与实验归档（体积大，不入库）
+runs/
+vendor/
+tau-bench.tgz
+
+# Python / Jupyter 缓存
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.ipython/
+
+# 日志与临时文件
+*.log
+*.tmp
+*.pid
+
+# 环境与密钥
+.env
+*.pem
+*.key
+
+# 系统文件
+.DS_Store
+
+# macOS 元数据
+._*

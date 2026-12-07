@@ -1,0 +1,46 @@
+{
+  "plan_sections": ["§1", "§4 GPU 规划", "§7 P0"],
+  "plan_sha256": "37913600d4f07d57a8dc02fe95973a7070badb026176ba2d2d987476dfaaa067",
+  "core_versions": {
+    "torch": "2.7.0+cu128",
+    "vllm": "0.9.2",
+    "transformers": "4.51.3",
+    "huggingface_hub": "0.34.4"
+  },
+  "runtime": {
+    "cuda_build": "12.8",
+    "compute_capability": [12, 0],
+    "vllm_attention_backend": "FLASH_ATTN",
+    "training_attention": "sdpa",
+    "min_free_gib_before_download": 65
+  },
+  "servers": {
+    "policy": {
+      "device": 0,
+      "port": 8000,
+      "dtype": "bfloat16",
+      "max_model_len": 24576,
+      "max_num_seqs": 8,
+      "gpu_memory_utilization": 0.5
+    },
+    "simulator": {
+      "device": 1,
+      "port": 8001,
+      "dtype": "float16",
+      "quantization": "awq",
+      "max_model_len": 16384,
+      "max_num_seqs": 8,
+      "gpu_memory_utilization": 0.9
+    }
+  },
+  "probe": {
+    "task_id": 1,
+    "seed": 42,
+    "temperature": 0,
+    "top_p": 1,
+    "max_turns": 30,
+    "max_tokens": 4096,
+    "startup_timeout_seconds": 420,
+    "run_timeout_seconds": 900
+  }
+}

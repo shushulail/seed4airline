@@ -1,0 +1,47 @@
+## P1.3 行为权重 W：LoRA SFT
+## 数据：runs/p1/w-sft-input-screening/selected.jsonl（22 条合格轨迹）
+## 计划：§2.2 行为 SFT、§4 行为 SFT W、§7 P1.3
+
+model:
+  name_or_path: "/root/autodl-tmp/models/Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28"
+  attn_impl: "sdpa"
+
+data:
+  train_jsonl: "/root/autodl-tmp/airline/runs/p1/w-sft-input-screening/selected.jsonl"
+  eval_jsonl: null
+  tools_json: "/root/autodl-tmp/airline/runs/p1/w-sft-lora/tools.json"
+  max_length: 10240
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+train:
+  num_epochs: 5
+  per_device_batch_size: 2
+  grad_accum_steps: 4
+  lr: 1.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  logging_steps: 5
+  save_strategy: epoch
+  save_total_limit: 2
+  run_name: "p1-w-sft-lora"
+  seed: 42
+
+logger:
+  backend: none
+
+output:
+  dir: "/root/autodl-tmp/airline-finetuning/weights/p1-w-sft-lora"
